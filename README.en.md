@@ -1,12 +1,30 @@
-# HelioCue 0.2.1 · Science explainers from Chinese text
+# HelioCue · Text to Video for Chinese Science Lessons
 
-[中文](README.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+**Turn a Chinese script into editable storyboards, animated diagrams and a captioned MP4.** Run locally with Python. Preview stills with Pillow and a Chinese font, without an account, an API key or a speech model.
+
+[中文指南](README.md) · [Download the 32-second demo](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/example.mp4) · [Source ZIP](https://github.com/lililly123789/HelioCue/archive/refs/heads/main.zip) · [MIT](LICENSE)
+
+**Can two astronauts hear each other shout on the Moon?** Follow the sound from a vibrating speaker to a radio headset. Compare the [Chinese script](moon.txt) with its [nine-shot storyboard](moon.md).
 
 ![Sound and radio on the Moon, silent preview at 3x speed](example.gif)
 
-[Download the full demo without narration · 32 seconds · MP4](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/example.mp4)
+## What can I make?
 
-HelioCue turns a Chinese script into an editable Markdown storyboard, illustrated scenes, a captioned 720p MP4 and a matching SRT. The built-in rules cover sound waves and lunar communication. Unrecognized sentences become text cards. The shadow and bar diagrams use explicit Markdown instructions.
+| Starting point | Try this | Result |
+| --- | --- | --- |
+| A physics lesson | Change the angles in the [shadow experiment](examples/shadow.md) | A side-by-side illustration for slides |
+| A Chinese explainer script | Review the matched scenes and edit the Markdown | A 720p animation with visible captions and an SRT file |
+| Your own narration | Supply one recording per spoken line | Shot timing and subtitles matched to the recordings |
+
+Version 0.2.1 is a command-line toolkit. Chinese keywords select from nine scenes about sound and radio communication. Other sentences fall back to text cards. Specify shadow, sundial and bar diagrams in Markdown. New visual subjects require additional drawing code.
+
+## Try a three-shot physics experiment
+
+How long is the shadow of a one-meter pole when the Sun rises from 45° to 60° above the horizon?
+
+![Shadow length changes from 100 cm to about 58 cm](examples/shadow.png)
+
+Open [the Markdown behind this comparison](examples/shadow.md). The renderer calculates the shadow from the angle. If you change the angle, update the narration and bar values by hand.
 
 ## Start with a storyboard
 
@@ -22,7 +40,7 @@ python -m unittest
 
 If necessary set CJK_FONT to an absolute path to a font with Chinese glyphs. For example, on Linux use `export CJK_FONT=/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc` if that file exists. The preview uses two seconds per line to select stills. It supports up to 48 scenes and runs without a speech engine or FFmpeg. Tested locally on macOS.
 
-## Render a movie
+## Render a movie with FFmpeg
 
 Install FFmpeg with libx264 on PATH. Run `python demo.py` to reproduce example.mp4 (two synthesized tones, no narration), example.srt and the accelerated example.gif above. On macOS with the Tingting system voice installed, try a narrated version.
 
