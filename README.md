@@ -12,13 +12,13 @@
 
 | 月球上能听见喊声吗？ | 太阳升高，影子会短多少？ |
 | :---: | :---: |
-| [![月球上能听见喊声吗？](examples/moon.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon.mp4) | [![太阳升高，影子会短多少？](examples/sun.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun.mp4) |
-| [有声视频 · 43s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon.mp4) · [分镜源码](moon.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon.srt) | [有声视频 · 33s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun.mp4) · [分镜源码](sun.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun.srt) |
+| [![月球上能听见喊声吗？](examples/moon.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon-xiaoxiao.mp4) | [![太阳升高，影子会短多少？](examples/sun.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun-xiaoxiao.mp4) |
+| [有声视频 · 42s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon-xiaoxiao.mp4) · [分镜源码](moon.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon-xiaoxiao.srt) | [有声视频 · 32s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun-xiaoxiao.mp4) · [分镜源码](sun.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun-xiaoxiao.srt) |
 | **冰块为什么浮在水面？** | **降噪耳机如何抵消噪声？** |
-| [![冰块为什么浮在水面？](examples/ice.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice.mp4) | [![降噪耳机如何抵消噪声？](examples/sound.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound.mp4) |
-| [有声视频 · 22s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice.mp4) · [分镜源码](examples/ice.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice.srt) | [有声视频 · 26s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound.mp4) · [分镜源码](examples/sound.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound.srt) |
+| [![冰块为什么浮在水面？](examples/ice.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice-xiaoxiao.mp4) | [![降噪耳机如何抵消噪声？](examples/sound.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound-xiaoxiao.mp4) |
+| [有声视频 · 23s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice-xiaoxiao.mp4) · [分镜源码](examples/ice.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice-xiaoxiao.srt) | [有声视频 · 26s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound-xiaoxiao.mp4) · [分镜源码](examples/sound.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound-xiaoxiao.srt) |
 
-四条样片均使用本地 [MeloTTS](https://github.com/myshell-ai/MeloTTS) 中文合成女声。动图为无声片段，视频为 720p、25 fps。另有[无需语音模型的 32 秒演示](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/example.mp4)。
+四条样片使用微软晓晓合成配音（Edge TTS，需联网）。本地渲染可换用自己的录音或其他音色。动图为无声片段，视频为 720p、25 fps。另有[无需语音模型的 32 秒演示](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/example.mp4)。
 
 ## 两步开始
 

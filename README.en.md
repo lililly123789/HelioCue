@@ -10,13 +10,13 @@ Click any clip to download the full 720p video with Mandarin narration. Each sto
 
 | Can you hear a shout on the Moon? | How short can a shadow get? |
 | :---: | :---: |
-| [![Can you hear a shout on the Moon?](examples/moon.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon.mp4) | [![How short can a shadow get?](examples/sun.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun.mp4) |
-| [Narrated MP4 · 43s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon.mp4) · [Storyboard](moon.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon.srt) | [Narrated MP4 · 33s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun.mp4) · [Storyboard](sun.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun.srt) |
+| [![Can you hear a shout on the Moon?](examples/moon.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon-xiaoxiao.mp4) | [![How short can a shadow get?](examples/sun.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun-xiaoxiao.mp4) |
+| [Narrated MP4 · 42s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon-xiaoxiao.mp4) · [Storyboard](moon.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon-xiaoxiao.srt) | [Narrated MP4 · 32s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun-xiaoxiao.mp4) · [Storyboard](sun.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun-xiaoxiao.srt) |
 | **Why does ice float?** | **How do headphones cancel noise?** |
-| [![Why does ice float?](examples/ice.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice.mp4) | [![How do headphones cancel noise?](examples/sound.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound.mp4) |
-| [Narrated MP4 · 22s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice.mp4) · [Storyboard](examples/ice.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice.srt) | [Narrated MP4 · 26s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound.mp4) · [Storyboard](examples/sound.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound.srt) |
+| [![Why does ice float?](examples/ice.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice-xiaoxiao.mp4) | [![How do headphones cancel noise?](examples/sound.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound-xiaoxiao.mp4) |
+| [Narrated MP4 · 23s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice-xiaoxiao.mp4) · [Storyboard](examples/ice.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice-xiaoxiao.srt) | [Narrated MP4 · 26s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound-xiaoxiao.mp4) · [Storyboard](examples/sound.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound-xiaoxiao.srt) |
 
-The videos use [MeloTTS](https://github.com/myshell-ai/MeloTTS) Mandarin speech synthesis. The GIF excerpts are silent. [Download the original demo without narration](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/example.mp4).
+These examples use Microsoft Xiaoxiao, a Mandarin voice synthesized online via Edge TTS. You can render locally with your own recordings or a different voice. The GIF excerpts are silent. [Download the original demo without narration](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/example.mp4).
 
 ## Pick a template
 
