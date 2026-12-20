@@ -1,5 +1,6 @@
 """Local, frame-accurate explainer renderer. No network access."""
 import space
+import diagrams
 import math, os, subprocess, sys, tempfile, wave
 from pathlib import Path
 from array import array
@@ -21,7 +22,7 @@ def parse(path):
         if line.startswith('## '):
             label,_,spec=line[3:].partition('|')
             mode,*args=(spec.strip() or 'text').split()
-            if mode not in space.MODES and mode not in ('sun','text','bars','dial'): raise ValueError(mode)
+            if mode not in space.MODES and mode not in diagrams.MODES and mode not in ('sun','text','bars','dial'): raise ValueError(mode)
             args=list(map(float,args))
             if mode=='sun' and (len(args)!=2 or not all(20<=a<=75 for a in args)):
                 raise ValueError('Expected sun START END in degrees (20–75)')
@@ -159,6 +160,7 @@ def dial(d,p):
     label(d,640,583,'每小时标一次   /   当地太阳时',26)
 
 def draw(bg,title,scene,i,n,f):
+    if scene["mode"] in diagrams.MODES: return diagrams.draw_example(title, scene, i, n, f, FPS, label)
     if scene['mode'] in space.MODES: return space.frame(title,scene,i,n,f,FPS,label)
     im=bg.copy()
     d=ImageDraw.Draw(im,'RGBA')
@@ -201,7 +203,8 @@ def render(source,audio,target):
         wav=Path(temp)/'speech.wav'
         prepare(scenes,audio,wav,target.with_suffix('.srt'))
         bg=background()
-        cmd=['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',str(wav),'-c:v','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-af','loudnorm=I=-16:TP=-2:LRA=8','-ar','48000','-c:a','aac','-movflags','+faststart',str(target)]
+        samples = scenes[-1]['end'] * 48000 // FPS
+        cmd=['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',str(wav),'-c:v','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-af',f'loudnorm=I=-16:TP=-2:LRA=8,aresample=48000,apad=whole_len={samples},atrim=end_sample={samples},asetpts=N/SR/TB','-ar','48000','-c:a','aac','-movflags','+faststart',str(target)]
         with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
             previous=None
             for i,s in enumerate(scenes):

@@ -1,22 +1,55 @@
-# HelioCue · 中文科普动画生成器
+# HelioCue｜科普动画生成器
 
-**把中文讲稿变成可编辑的分镜、动画视频和同步字幕。** 在本机用 Python 运行，做第一张分镜图只需 Pillow 和中文字体，无需账号或 API Key。
+**Text-to-Video for Science Education**　·　[English](README.en.md)　·　[MIT](LICENSE)
 
-[English · Text to Video](README.en.md) · [下载 32 秒示范片](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/example.mp4) · [下载源码](https://github.com/lililly123789/HelioCue/archive/refs/heads/main.zip) · [MIT 许可](LICENSE)
+给**科普视频创作者和老师**的本地工具。输入中文讲稿，先看分镜，再用本地配音或自己的录音生成带字幕的教学视频。可单独导出课件插图，无需 API Key。
 
-**在月球上，离你一步远的人能听见你喊话吗？** 下面这段动画从音箱振动讲到宇航员用无线电通话。打开[原始讲稿](moon.txt)和[九镜分镜](moon.md)，就能对照每句话用了什么画面。
+[看四个案例](#四个有声案例)　·　[两步开始](#两步开始)　·　[图解模板](#图解模板)　·　[下载最新版源码](https://github.com/lililly123789/HelioCue/archive/refs/heads/main.zip)
 
-![月球上的声音，九个镜头的三倍速动图](example.gif)
+## 四个有声案例
 
-## 什么情况下用得上？
+点动图下载完整的中文配音视频。点分镜源码，可以直接看每句旁白对应什么画面。
 
-| 你想做什么 | 从哪里开始 | 能拿到什么 |
-| --- | --- | --- |
-| 给物理课做一组能改参数的插图 | 改[影长实验](examples/shadow.md)中的角度和数值 | 三幅并排的讲解图，适合放进课件 |
-| 把科普讲稿做成短片 | 用[月球示例](moon.txt)试关键词分镜，再修改镜头 | Markdown 分镜、带中文字幕的 720p MP4 和独立 SRT |
-| 已有自己的讲解录音，想省掉逐句对字幕的时间 | 按旁白顺序放入录音，运行渲染器 | 根据实际录音长度安排的画面和字幕 |
+| 月球上能听见喊声吗？ | 太阳升高，影子会短多少？ |
+| :---: | :---: |
+| [![月球上能听见喊声吗？](examples/moon.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon.mp4) | [![太阳升高，影子会短多少？](examples/sun.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun.mp4) |
+| [有声视频 · 43s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon.mp4) · [分镜源码](moon.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon.srt) | [有声视频 · 33s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun.mp4) · [分镜源码](sun.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun.srt) |
+| **冰块为什么浮在水面？** | **降噪耳机如何抵消噪声？** |
+| [![冰块为什么浮在水面？](examples/ice.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice.mp4) | [![降噪耳机如何抵消噪声？](examples/sound.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound.mp4) |
+| [有声视频 · 22s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice.mp4) · [分镜源码](examples/ice.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice.srt) | [有声视频 · 26s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound.mp4) · [分镜源码](examples/sound.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound.srt) |
 
-**先看题材是否合适。** v0.2.1 是命令行工具。内置九种声音传播与月面通信动画，由中文关键词匹配。日影、日晷和柱状图可手动指定。没有匹配规则的句子会显示为文字卡，其他题材的专属动画需要自己扩展。
+四条样片均使用本地 [MeloTTS](https://github.com/myshell-ai/MeloTTS) 中文合成女声。动图为无声片段，视频为 720p、25 fps。另有[无需语音模型的 32 秒演示](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/example.mp4)。
+
+## 两步开始
+
+先[安装环境](#在本机跑通第一张图)。新样例请下载上方主分支源码，早期 v0.2.1 标签不含浮冰和降噪图解。
+
+**第一步，选一篇讲稿，看分镜。** 用 [月球讲稿](moon.txt) 试一次，再把文件名换成自己的 UTF-8 文本。
+
+```sh
+python scenes.py moon.txt 月球上的声音 > story.md
+python preview.py story.md sheet.png
+```
+
+**第二步，检查并修改 story.md，再生成视频。** 在装有 Tingting 中文语音的 macOS 上执行以下命令。其他系统可以[自己录音](#自录配音)，也可以按下方用法安装 MeloTTS。
+
+```sh
+python voice.py story.md recordings
+python render.py story.md recordings output.mp4
+```
+
+输出包含画面字幕的 `output.mp4` 和独立的 `output.srt`。想复现任一案例？把两条命令里的 `story.md` 换成表中的分镜文件，每个案例用单独的录音目录。
+
+## 图解模板
+
+| 想讲什么 | 可以直接改的例子 | 如何选择画面 |
+|---|---|---|
+| 振动、声波、真空和无线电 | [月球通信](moon.md) | 中文关键词自动匹配九种场景 |
+| 太阳、影长、日晷、数据对比 | [日影](sun.md) · [三镜课件](examples/shadow.md) | 手写 `sun`、`dial`、`bars` 参数 |
+| 密度与浮力 | [浮冰](examples/ice.md) | 手选 `float`、`volume`、`balance`、`scale` |
+| 噪声与反相补偿 | [耳机](examples/sound.md) | 手选 `mic`、`inverse`、`sum`、`residual` |
+
+这是 Python 命令行工具。也可以用 AI 辅助写稿，保存为中文纯文本后导入。自动分镜按关键词匹配，未命中的句子会显示为文字卡。浮冰和降噪采用固定示意图，改旁白时请核对画面含义。新增题材要补绘图代码。
 
 ## 试试看，改两行就能做一组图解
 
@@ -73,7 +106,7 @@ python make_video.py moon.txt narrated.mp4 --title 月球上的声音
 
 同时生成可编辑的 `narrated.md` 和 `narrated.srt`。视频为 1280×720、25 fps，画面已有字幕。
 
-### 3. 自己配音，先看分镜再合成
+### 自录配音
 
 ```sh
 python scenes.py moon.txt 月球上的声音 > edited.md
@@ -105,6 +138,6 @@ python make_video.py moon.txt voiced.mp4 --title 月球上的声音 --model ../v
 
 ## 增加新的图解
 
-从 [scenes.py](scenes.py) 查看匹配规则和优先级，到 [space.py](space.py) 查看画法。图中距离、分子大小与波形用于解释原理。欢迎[提出新场景](https://github.com/lililly123789/HelioCue/issues)或按[贡献指南](CONTRIBUTING.md)提交例子和测试。
+从 [scenes.py](scenes.py) 查看匹配规则和优先级，到 [space.py](space.py) 和 [diagrams.py](diagrams.py) 查看画法。图中距离、分子大小与波形用于解释原理。欢迎[提出新场景](https://github.com/lililly123789/HelioCue/issues)或按[贡献指南](CONTRIBUTING.md)提交例子和测试。
 
 项目自有代码采用 [MIT](LICENSE) 许可。发布作品前请核对字体、音色、模型和素材的使用权限。

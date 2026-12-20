@@ -1,22 +1,29 @@
-# HelioCue · Text to Video for Chinese Science Lessons
+# HelioCue · Text-to-Video for Science Education
 
-**Turn a Chinese script into editable storyboards, animated diagrams and a captioned MP4.** Run locally with Python. Preview stills with Pillow and a Chinese font, without an account, an API key or a speech model.
+**For science teachers and video creators.** Turn Chinese scripts into editable storyboards, classroom diagrams and captioned videos. Generate narration locally or use your own voice. No API key required.
 
-[中文指南](README.md) · [Download the 32-second demo](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/example.mp4) · [Source ZIP](https://github.com/lililly123789/HelioCue/archive/refs/heads/main.zip) · [MIT](LICENSE)
+[中文](README.md) · [Examples](#four-narrated-examples) · [Quick start](#start-with-a-storyboard) · [Download main](https://github.com/lililly123789/HelioCue/archive/refs/heads/main.zip) · [MIT](LICENSE)
 
-**Can two astronauts hear each other shout on the Moon?** Follow the sound from a vibrating speaker to a radio headset. Compare the [Chinese script](moon.txt) with its [nine-shot storyboard](moon.md).
+## Four narrated examples
 
-![Sound and radio on the Moon, silent preview at 3x speed](example.gif)
+Click any clip to download the full 720p video with Mandarin narration. Each storyboard pairs the narration lines with the drawing instructions.
 
-## What can I make?
+| Can you hear a shout on the Moon? | How short can a shadow get? |
+| :---: | :---: |
+| [![Can you hear a shout on the Moon?](examples/moon.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon.mp4) | [![How short can a shadow get?](examples/sun.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun.mp4) |
+| [Narrated MP4 · 43s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon.mp4) · [Storyboard](moon.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/moon.srt) | [Narrated MP4 · 33s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun.mp4) · [Storyboard](sun.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sun.srt) |
+| **Why does ice float?** | **How do headphones cancel noise?** |
+| [![Why does ice float?](examples/ice.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice.mp4) | [![How do headphones cancel noise?](examples/sound.gif)](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound.mp4) |
+| [Narrated MP4 · 22s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice.mp4) · [Storyboard](examples/ice.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/ice.srt) | [Narrated MP4 · 26s](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound.mp4) · [Storyboard](examples/sound.md) · [SRT](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/sound.srt) |
 
-| Starting point | Try this | Result |
-| --- | --- | --- |
-| A physics lesson | Change the angles in the [shadow experiment](examples/shadow.md) | A side-by-side illustration for slides |
-| A Chinese explainer script | Review the matched scenes and edit the Markdown | A 720p animation with visible captions and an SRT file |
-| Your own narration | Supply one recording per spoken line | Shot timing and subtitles matched to the recordings |
+The videos use [MeloTTS](https://github.com/myshell-ai/MeloTTS) Mandarin speech synthesis. The GIF excerpts are silent. [Download the original demo without narration](https://github.com/lililly123789/HelioCue/releases/download/v0.2.1/example.mp4).
 
-Version 0.2.1 is a command-line toolkit. Chinese keywords select from nine scenes about sound and radio communication. Other sentences fall back to text cards. Specify shadow, sundial and bar diagrams in Markdown. New visual subjects require additional drawing code.
+## Pick a template
+
+1. **Preview a script.** Try the commands below with `moon.md`, `sun.md`, `examples/ice.md` or `examples/sound.md`. Download the current main branch for the two new examples. The original v0.2.1 source archive predates them.
+2. **Record or synthesize one line at a time, then render.** On macOS run `python voice.py examples/ice.md ice-audio` and `python render.py examples/ice.md ice-audio ice.mp4`. Use a fresh audio folder for each script.
+
+HelioCue is a local Python command-line tool. Chinese keywords route a plain text script to nine sound and lunar communication scenes. Unmatched sentences become text cards. Use Markdown for solar geometry, charts, the four buoyancy illustrations and the four noise-cancellation diagrams. These diagrams illustrate fixed scenarios. Check that any new narration matches them. You can draft the script in an AI writing tool and save it as plain text.
 
 ## Try a three-shot physics experiment
 
