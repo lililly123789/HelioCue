@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+.env*
+recordings/
+*.mp4
+*.srt
+*.aiff
+.DS_Store
+*.wav
+*.mp3
+*.m4a
+*.zip
+sheet.png
+shadows.png
